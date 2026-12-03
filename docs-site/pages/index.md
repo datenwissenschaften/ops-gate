@@ -27,7 +27,7 @@ agent → ssh maintainer-ops@main "app-logs retro-speedlab-backend 120"     # re
 agent → ssh maintainer-ops@main "prune-images 96"                         # repair: at most 3 an hour
 agent → ssh maintainer-ops@main "restart retro-speedlab-maintainer"       # refused: it may not restart itself
 agent → ssh maintainer-ops@main "vacuum-journal 500M"                     # refused: needs approval
-owner → clicks Approve; the backend signs "vacuum-journal 500M" for main, valid 14 minutes
+owner → approves in the maintainer's console; the backend signs "vacuum-journal 500M" for main, valid 14 minutes
 agent → ssh maintainer-ops@main "vacuum-journal 500M approval=…"          # runs once, then the token is spent
 ```
 

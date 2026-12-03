@@ -3,7 +3,7 @@ site_url: https://docs.datenwissenschaften.com/ops-gate/
 site_description: "Let an AI agent run root commands on your servers: only allowlisted verbs, risky ones only with a signed, single-use human approval."
 repo_url: https://github.com/datenwissenschaften/ops-gate
 repo_name: datenwissenschaften/ops-gate
-copyright: Released under the MIT licence. © 2026 datenwissenschaften
+copyright: Released under the MIT licence. © 2026 Dr. Franke Datenwissenschaften OÜ
 docs_dir: pages
 site_dir: site
 strict: true
