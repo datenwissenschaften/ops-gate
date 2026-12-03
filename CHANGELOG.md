@@ -9,6 +9,11 @@ All notable changes to ops-gate are documented here. The format follows [Keep a 
 - A security policy, a contributing guide and this changelog.
 - A [documentation site](https://docs.datenwissenschaften.com/ops-gate/): getting started, the concepts, every setting and the RetroSpeedLab case study.
 
+### Changed
+
+- The README and the documentation say how RetroSpeedLab's owner approves a run: in repo-steward's web console, through the backend's decision page that signs the owner in with Discord. ops-gate itself only verifies the signed approval.
+- The license, the README and the documentation name Dr. Franke Datenwissenschaften OÜ as the copyright holder.
+
 ## [0.1.1] - 2026-12-03
 
 ### Changed

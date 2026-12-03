@@ -25,9 +25,11 @@ agent  → ssh maintainer-ops@main "app-logs retro-speedlab-backend 120"     # r
 agent  → ssh maintainer-ops@main "prune-images 96"                         # repair: at most 3 an hour
 agent  → ssh maintainer-ops@main "restart retro-speedlab-maintainer"       # refused: it may not restart itself
 agent  → ssh maintainer-ops@main "vacuum-journal 500M"                     # refused: needs approval
-owner  → clicks Approve in Discord; the backend signs "vacuum-journal 500M" for main, valid 14 minutes
+owner  → approves in the maintainer's console; the backend signs "vacuum-journal 500M" for main, valid 14 minutes
 agent  → ssh maintainer-ops@main "vacuum-journal 500M approval=…"          # runs once, then the token is spent
 ```
+
+ops-gate only verifies signed approvals; whoever holds the approver's key decides how a human approves. RetroSpeedLab's maintainer is [repo-steward](https://github.com/datenwissenschaften/repo-steward) 0.2.0: *Approve* in its web console opens the backend's own decision page, which signs the owner in with Discord, checks the user id and only then signs the command. The key stays on the backend, so the agent cannot approve its own commands.
 
 ## How it works
 
@@ -74,4 +76,4 @@ The checks and conventions are in [CONTRIBUTING.md](CONTRIBUTING.md), changes in
 
 The acceptance scenarios in [`tests/features/gate.feature`](tests/features/gate.feature) describe the gate's behaviour in plain language.
 
-MIT © datenwissenschaften. Built by [Dr. Franke Datenwissenschaften](https://www.datenwissenschaften.com): AI agents and data platforms that run in production.
+MIT © Dr. Franke Datenwissenschaften OÜ. Built by [Dr. Franke Datenwissenschaften](https://www.datenwissenschaften.com): AI agents and data platforms that run in production.
