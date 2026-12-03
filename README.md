@@ -67,9 +67,7 @@ Your backend signs approvals in code with `ops_gate.approval.sign_run(key, purpo
 
 ## Development
 
-```bash
-uv sync && uv run ruff check && uv run mypy && uv run pytest
-```
+The checks and conventions are in [CONTRIBUTING.md](CONTRIBUTING.md), changes in [CHANGELOG.md](CHANGELOG.md), and how to report a vulnerability in [SECURITY.md](SECURITY.md).
 
 The acceptance scenarios in [`tests/features/gate.feature`](tests/features/gate.feature) describe the gate's behaviour in plain language.
 
