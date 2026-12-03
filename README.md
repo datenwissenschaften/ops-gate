@@ -1,5 +1,7 @@
 # ops-gate
 
+![An AI agent waits at a gate that opens only for a signed approval](https://raw.githubusercontent.com/datenwissenschaften/ops-gate/main/assets/banner.webp)
+
 [![CI](https://github.com/datenwissenschaften/ops-gate/actions/workflows/ci.yml/badge.svg)](https://github.com/datenwissenschaften/ops-gate/actions/workflows/ci.yml) [![PyPI](https://img.shields.io/pypi/v/ops-gate.svg)](https://pypi.org/project/ops-gate/) ![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 **Let an AI agent fix your servers without handing it a root shell.**
