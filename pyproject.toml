@@ -1,6 +1,6 @@
 [project]
 name = "ops-gate"
-version = "0.1.0"
+version = "0.1.1"
 description = "Let an AI agent run root commands on your servers: only allowlisted verbs, risky ones only with a signed, single-use human approval"
 readme = "README.md"
 license = "MIT"
@@ -9,7 +9,7 @@ authors = [
     { name = "datenwissenschaften", email = "martin.franke@datenwissenschaften.com" },
 ]
 requires-python = ">=3.12,<4.0"
-dependencies = ["cryptography>=44,<47"]
+dependencies = ["cryptography>=44"]
 keywords = ["ai-agents", "llm", "sudo", "ssh", "devops", "human-in-the-loop", "mcp"]
 classifiers = [
     "Development Status :: 4 - Beta",
