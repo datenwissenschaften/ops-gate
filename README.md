@@ -2,7 +2,7 @@
 
 ![An AI agent waits at a gate that opens only for a signed approval](https://raw.githubusercontent.com/datenwissenschaften/ops-gate/main/assets/banner.webp)
 
-[![CI](https://github.com/datenwissenschaften/ops-gate/actions/workflows/ci.yml/badge.svg)](https://github.com/datenwissenschaften/ops-gate/actions/workflows/ci.yml) [![PyPI](https://img.shields.io/pypi/v/ops-gate.svg)](https://pypi.org/project/ops-gate/) ![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![CI](https://github.com/datenwissenschaften/ops-gate/actions/workflows/ci.yml/badge.svg)](https://github.com/datenwissenschaften/ops-gate/actions/workflows/ci.yml) [![Docs](https://github.com/datenwissenschaften/ops-gate/actions/workflows/docs.yml/badge.svg)](https://docs.datenwissenschaften.com/ops-gate/) [![PyPI](https://img.shields.io/pypi/v/ops-gate.svg)](https://pypi.org/project/ops-gate/) ![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 **Let an AI agent fix your servers without handing it a root shell.**
 
@@ -12,6 +12,9 @@ An agent that runs production needs root for real work: read logs, free a full d
 - One TOML table defines every verb. The gate checks each call against it, and the sudoers rules are generated from the same table, so the two can never drift apart.
 - The agent can propose a new table, but it only takes effect once an approver signs the table that is merged on `main`.
 - It's about 500 lines of Python with one dependency (`cryptography`), so it can be audited in an afternoon.
+
+The [documentation](https://docs.datenwissenschaften.com/ops-gate/) covers getting started, the verb table, signed approvals,
+the updater, the generated sudoers rules, every setting and the RetroSpeedLab case study.
 
 ## Used in production by RetroSpeedLab
 

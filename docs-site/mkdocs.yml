@@ -1,0 +1,57 @@
+site_name: ops-gate
+site_url: https://docs.datenwissenschaften.com/ops-gate/
+site_description: "Let an AI agent run root commands on your servers: only allowlisted verbs, risky ones only with a signed, single-use human approval."
+repo_url: https://github.com/datenwissenschaften/ops-gate
+repo_name: datenwissenschaften/ops-gate
+copyright: Released under the MIT licence. © 2026 datenwissenschaften
+docs_dir: pages
+site_dir: site
+strict: true
+
+theme:
+  name: material
+  language: en
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: lucide/moon
+        name: Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: lucide/sun
+        name: Light mode
+  features:
+    - navigation.footer
+    - content.code.copy
+    - search.highlight
+
+extra:
+  social:
+    - icon: fontawesome/solid/globe
+      link: https://www.datenwissenschaften.com
+      name: Dr. Franke Datenwissenschaften OÜ
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+
+nav:
+  - Home: index.md
+  - Getting started: getting-started.md
+  - Concepts: concepts.md
+  - Reference: reference.md
+  - In production at RetroSpeedLab: retrospeedlab.md
+  - Changelog: https://github.com/datenwissenschaften/ops-gate/blob/main/CHANGELOG.md
+  - Security: https://github.com/datenwissenschaften/ops-gate/blob/main/SECURITY.md
+  - Contributing: https://github.com/datenwissenschaften/ops-gate/blob/main/CONTRIBUTING.md

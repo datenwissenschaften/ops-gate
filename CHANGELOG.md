@@ -7,6 +7,7 @@ All notable changes to ops-gate are documented here. The format follows [Keep a 
 ### Added
 
 - A security policy, a contributing guide and this changelog.
+- A [documentation site](https://docs.datenwissenschaften.com/ops-gate/): getting started, the concepts, every setting and the RetroSpeedLab case study.
 
 ## [0.1.1] - 2026-12-03
 
