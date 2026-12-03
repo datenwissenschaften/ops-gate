@@ -19,6 +19,8 @@ jobs:
       - run: uv run --locked ruff format --check
       - run: uv run --locked mypy
       - run: uv run --locked pytest --cov --cov-report=term-missing
-      - uses: gitleaks/gitleaks-action@v2
+      # the action supports push and pull_request, which already scanned every released commit
+      - if: github.event_name != 'release'
+        uses: gitleaks/gitleaks-action@v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
