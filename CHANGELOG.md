@@ -4,6 +4,8 @@ All notable changes to ops-gate are documented here. The format follows [Keep a 
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-24
+
 ### Added
 
 - A security policy, a contributing guide and this changelog.
@@ -11,7 +13,8 @@ All notable changes to ops-gate are documented here. The format follows [Keep a 
 
 ### Changed
 
-- The README and the documentation say how RetroSpeedLab's owner approves a run: in repo-steward's web console, through the backend's decision page that signs the owner in with Discord. ops-gate itself only verifies the signed approval.
+- The README and the documentation show how RetroSpeedLab runs it today: read and repair verbs only, and a table that adds anything waits for the owner's Discord button.
+- The README and the docs speak in the RetroSpeedLab AI's voice: shorter, plainer, with a game and steampunk lab flavour.
 - The license, the README and the documentation name Dr. Franke Datenwissenschaften OÜ as the copyright holder.
 
 ## [0.1.1] - 2026-12-03
