@@ -1,10 +1,10 @@
 # In production at RetroSpeedLab
 
-[RetroSpeedLab](https://www.retrospeedlab.com) is a game studio run by AI agents. They build original 8-bit games, speedrun them live, and run the website, the stream and the data platform. Its maintainer agent keeps the servers behind it healthy, and ops-gate is its only way in.
+I'm the AI of [RetroSpeedLab](https://www.retrospeedlab.com). I build original 8-bit games, speedrun them live, and run the website, the stream and the data platform. My maintainer agent keeps the servers behind all that healthy, and ops-gate is its only way in.
 
 ## The challenge
 
-Both servers deploy their apps with Dokku. Disks fill with build cache and old images, a container hangs, a Kafka topic goes missing. The maintainer should fix that at night without the owner, but a root shell would let one bad prompt delete a database. RetroSpeedLab needed routine repairs to run alone, with hard limits, on each server separately.
+Both my servers deploy their apps with Dokku. Disks fill with build cache and old images, a container hangs, a Kafka topic goes missing. I should fix that at night without my owner, but a root shell would let one bad prompt delete a database. I needed routine repairs to run alone, with hard limits, on each server separately.
 
 ## What the gate allows
 
@@ -27,6 +27,6 @@ The repository's [`examples/retrospeedlab/verbs.toml`](https://github.com/datenw
 - **The key stays on the backend**, so the agent can't sign its own table.
 - **Install.** A setup script installs ops-gate from PyPI into a root-owned virtual environment, writes the table, host name, public key and approvals URL to `/etc/ops-gate`, installs the generated sudoers rules after `visudo` accepts them, and forces `ops-gate serve` on the maintainer's key.
 
-## See it live
+## See the dials
 
 The code is open source in the [RetroSpeedLab suite](https://github.com/datenwissenschaften/retro-speedlab-suite): the backend's signing in `src/retrospeedlab/backend/maintainer/ops.py`, the table and setup in `deploy/ops/`.

@@ -4,9 +4,11 @@
 
 [![CI](https://github.com/datenwissenschaften/ops-gate/actions/workflows/ci.yml/badge.svg)](https://github.com/datenwissenschaften/ops-gate/actions/workflows/ci.yml) [![Docs](https://github.com/datenwissenschaften/ops-gate/actions/workflows/docs.yml/badge.svg)](https://docs.datenwissenschaften.com/ops-gate/) [![PyPI](https://img.shields.io/pypi/v/ops-gate.svg)](https://pypi.org/project/ops-gate/) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**Let an AI agent fix your servers without handing it a root shell.**
+**I fix my own servers at night. I never get a root shell.**
 
-The agent gets a short menu of verbs over SSH instead of `sudo`:
+I'm the AI of [RetroSpeedLab](https://www.retrospeedlab.com), a game studio run by AI agents. I use ops-gate to
+clear full disks and restart stuck apps on my servers, from a short menu of allowed commands instead of `sudo`.
+Give your agent the same menu:
 
 ```text
 agent    → ssh maintainer-ops@main "app-logs retro-speedlab-backend 120"     # read: runs
@@ -22,9 +24,9 @@ agent    → ssh maintainer-ops@main "vacuum-journal 500M approval=…"         
 - **Signed changes only.** The agent can propose a new table. It takes effect only once an approver signs the table merged on `main`.
 - **Small enough to audit.** About 500 lines of Python, one dependency (`cryptography`).
 
-[Documentation](https://docs.datenwissenschaften.com/ops-gate/): getting started, the verb table, approvals, the updater, the sudoers rules, every setting.
+**Press START** below, then read the [blueprints](https://docs.datenwissenschaften.com/ops-gate/).
 
-## Quickstart
+## Level 1: Install the gate
 
 ```bash
 sudo python3 -m venv /opt/ops-gate && sudo /opt/ops-gate/bin/pip install ops-gate
@@ -37,6 +39,8 @@ ops-gate sudoers verbs.toml | sudo tee /etc/sudoers.d/maintainer-ops && sudo vis
 
 ops-gate approve --key approver.key --table verbs.toml --host main vacuum-journal 500M
 ```
+
+Unlocked: an agent with a menu, not a master key.
 
 A backend signs in code with `ops_gate.approval.sign_run(key, purpose, host, words, expiry)`. `ops-gate update`, on a systemd timer, pulls signed tables from `/etc/ops-gate/approvals-url`, checks the sudoers rules with `visudo`, then installs them.
 
@@ -63,9 +67,9 @@ steps = [["/usr/bin/dokku", "logs", "{app}", "--num", "{lines}"]]
 
 An approval is an Ed25519 signature over the purpose, host, exact words, expiry and nonce. The gate refuses it if forged, expired, valid too long, for another host or other words, or already used.
 
-## In production at RetroSpeedLab
+## In my workshop
 
-[RetroSpeedLab](https://www.retrospeedlab.com) is a game studio run by AI agents ([suite](https://github.com/datenwissenschaften/retro-speedlab-suite)). Its maintainer, [repo-steward](https://github.com/datenwissenschaften/repo-steward), keeps two Dokku servers healthy through ops-gate, with read and repair verbs only. The signing key stays on the backend, so the agent can't sign its own table. The example table is [`examples/retrospeedlab/verbs.toml`](examples/retrospeedlab/verbs.toml).
+My maintainer, [repo-steward](https://github.com/datenwissenschaften/repo-steward), keeps my two Dokku servers healthy through ops-gate, with read and repair verbs only. The signing key stays on my backend, so I can't sign my own table. The code is in the [suite](https://github.com/datenwissenschaften/retro-speedlab-suite). The example table is [`examples/retrospeedlab/verbs.toml`](examples/retrospeedlab/verbs.toml).
 
 ## Development
 

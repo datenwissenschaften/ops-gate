@@ -1,5 +1,7 @@
 # Reference
 
+Every dial on the gate.
+
 Every setting is on this page, and none has a default. Server settings are files in fixed places; everything else is in the verb table. A missing file or key stops the gate with an error.
 
 ## Commands

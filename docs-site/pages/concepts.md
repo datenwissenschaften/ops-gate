@@ -1,5 +1,7 @@
 # Concepts
 
+The blueprint of the gate: what the agent may do, how a human signs off, and why sudo backs it up.
+
 ```text
 agent ──ssh──▶ authorized_keys: command="ops-gate serve"
                  │  plain words only; verb, arguments and approval checked against verbs.toml

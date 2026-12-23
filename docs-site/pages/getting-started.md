@@ -1,8 +1,8 @@
 # Getting started
 
-Put the gate on one Linux server, `main`, for an agent that logs in as `maintainer-ops`. Commands run as root on that server unless noted.
+Seven levels to put the gate on one Linux server, `main`, for an agent that logs in as `maintainer-ops`. Commands run as root on that server unless noted.
 
-## 1. Install
+## Level 1: Install
 
 ops-gate needs Python 3.12 and runs verbs through `sudo`. Install it into a root-owned virtual environment, so the agent can't change the code it is forced to run:
 
@@ -13,7 +13,7 @@ ln --symbolic --force /opt/ops-gate/bin/ops-gate /usr/local/bin/ops-gate
 useradd --system --create-home --shell /bin/sh maintainer-ops
 ```
 
-## 2. Create the approver key
+## Level 2: Create the approver key
 
 On the approver's machine, not on the server:
 
@@ -23,7 +23,7 @@ ops-gate keygen approver.key
 
 It writes the private key as hex to `approver.key` (mode `0600`, never over an existing file) and prints the public key as hex. Keep the private key with whoever signs, such as your backend. The server gets only the public half.
 
-## 3. Write a verb table
+## Level 3: Write a verb table
 
 A minimal table with one verb per class. Every key is required; the [Reference](reference.md) explains each.
 
@@ -94,7 +94,7 @@ steps = [["/usr/bin/journalctl", "--vacuum-size={size}"]]
 
 A full table with fifteen verbs, based on RetroSpeedLab's: [`examples/retrospeedlab/verbs.toml`](https://github.com/datenwissenschaften/ops-gate/blob/main/examples/retrospeedlab/verbs.toml).
 
-## 4. Install the table, the sudoers rules and the state
+## Level 4: Install the table, the sudoers rules and the state
 
 ```bash
 ops-gate sudoers verbs.toml > sudoers
@@ -114,7 +114,7 @@ chmod 0600 /var/lib/ops-gate/state.json
 
 The sudoers drop-in is named after the table's `user`; the [updater](concepts.md#the-updater) replaces it there later. The state file must exist before the first call: it holds rate-limit counters and spent approvals, and the gate never creates it.
 
-## 5. Force the gate on the agent's SSH key
+## Level 5: Force the gate on the agent's SSH key
 
 In `~maintainer-ops/.ssh/authorized_keys`, with the file and its directory owned by root so the agent can't change them:
 
@@ -124,7 +124,7 @@ restrict,command="/usr/local/bin/ops-gate serve" ssh-ed25519 AAAA… maintainer
 
 Whatever the agent sends, sshd runs `ops-gate serve`, which reads it from `SSH_ORIGINAL_COMMAND`.
 
-## 6. First run
+## Level 6: First run
 
 From the agent's machine:
 
@@ -142,6 +142,8 @@ Each step's command prints before its output; the call exits with the highest ex
 ```bash
 ssh maintainer-ops@main "vacuum-journal 500M"   # refused: vacuum-journal needs approval
 ```
+
+Unlocked: your first refused command.
 
 A refusal exits with status 2. Every call, run or refused, is in `journalctl -t ops-gate`.
 
@@ -163,7 +165,7 @@ key = Ed25519PrivateKey.from_private_bytes(bytes.fromhex(signing_key_hex))
 token = sign_run(key, "retro-speedlab-ops", "main", ("vacuum-journal", "500M"), int(time.time()) + 840)
 ```
 
-## 7. Optional: signed table updates
+## Bonus level: signed table updates
 
 To let a merged, signed table replace the running one, set up the [updater](concepts.md#the-updater):
 
