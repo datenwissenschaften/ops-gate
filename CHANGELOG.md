@@ -4,6 +4,14 @@ All notable changes to ops-gate are documented here. The format follows [Keep a 
 
 ## [Unreleased]
 
+### Changed
+
+- The README opens with a plain intro anyone can follow.
+
+### Fixed
+
+- The README, the RetroSpeedLab page and the example table name the gate's two servers as RetroSpeedLab's web and data servers, of its three, and the example table says it is an earlier version with approval verbs.
+
 ## [0.1.2] - 2026-12-24
 
 ### Added

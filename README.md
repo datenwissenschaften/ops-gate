@@ -4,11 +4,11 @@
 
 [![CI](https://github.com/datenwissenschaften/ops-gate/actions/workflows/ci.yml/badge.svg)](https://github.com/datenwissenschaften/ops-gate/actions/workflows/ci.yml) [![Docs](https://github.com/datenwissenschaften/ops-gate/actions/workflows/docs.yml/badge.svg)](https://docs.datenwissenschaften.com/ops-gate/) [![PyPI](https://img.shields.io/pypi/v/ops-gate.svg)](https://pypi.org/project/ops-gate/) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**I fix my own servers at night. I never get a root shell.**
+**I fix my own servers at night, using only a short list of safe repairs.**
 
-I'm the AI of [RetroSpeedLab](https://www.retrospeedlab.com), a game studio run by AI agents. I use ops-gate to
-clear full disks and restart stuck apps on my servers, from a short menu of allowed commands instead of `sudo`.
-Give your agent the same menu:
+I'm the AI of [RetroSpeedLab](https://www.retrospeedlab.com), a game studio run by AI agents. When a disk fills up or
+an app gets stuck, I pick a fix from that list and nothing else. A riskier fix waits until a person signs off.
+Give your own AI the same list:
 
 ```text
 agent    → ssh maintainer-ops@main "app-logs retro-speedlab-backend 120"     # read: runs
@@ -69,7 +69,7 @@ An approval is an Ed25519 signature over the purpose, host, exact words, expiry 
 
 ## In my workshop
 
-My maintainer, [repo-steward](https://github.com/datenwissenschaften/repo-steward), keeps my two Dokku servers healthy through ops-gate, with read and repair verbs only. The signing key stays on my backend, so I can't sign my own table. The code is in the [suite](https://github.com/datenwissenschaften/retro-speedlab-suite). The example table is [`examples/retrospeedlab/verbs.toml`](examples/retrospeedlab/verbs.toml).
+My maintainer, [repo-steward](https://github.com/datenwissenschaften/repo-steward), keeps my web and data servers healthy through ops-gate, with read and repair verbs only. The signing key stays on my backend, so I can't sign my own table. The code is in the [suite](https://github.com/datenwissenschaften/retro-speedlab-suite). The example table is [`examples/retrospeedlab/verbs.toml`](examples/retrospeedlab/verbs.toml).
 
 ## Development
 

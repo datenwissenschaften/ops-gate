@@ -1,4 +1,4 @@
-# The verb table RetroSpeedLab's maintainer agent runs on its two Dokku servers.
+# An earlier version of the verb table RetroSpeedLab's maintainer agent runs on its web and data servers, with approval verbs.
 user = "maintainer-ops"
 purpose = "retro-speedlab-ops"
 programs = ["/usr/bin/df", "/usr/bin/docker", "/usr/bin/dokku", "/usr/bin/du", "/usr/bin/journalctl", "/usr/bin/sha256sum"]
