@@ -1,6 +1,6 @@
 [project]
 name = "ops-gate"
-version = "0.1.3"
+version = "0.1.4"
 description = "Let an AI agent run root commands on your servers: only allowlisted verbs, risky ones only with a signed, single-use human approval"
 readme = "README.md"
 license = "MIT"

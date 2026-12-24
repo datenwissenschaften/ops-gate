@@ -4,6 +4,12 @@ All notable changes to ops-gate are documented here. The format follows [Keep a 
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-24
+
+### Changed
+
+- The README and the docs show only what you need to try, use or build on it.
+
 ## [0.1.3] - 2026-12-24
 
 ### Fixed
