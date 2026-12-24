@@ -95,7 +95,7 @@ The words are the command without the token. The table's `purpose` stops a signa
 | the approver did not sign this command on this host | Forged, or signed for another host, other words or another purpose |
 | the approval was used already | Its nonce is in the state file |
 
-A spent nonce stays in the state file until its expiry, after which the approval is refused as expired anyway. Since the gate refuses approvals that last longer than `approval_seconds`, sign for a little less: RetroSpeedLab's backend signs for 840 of the allowed 900 seconds, leaving a minute for clock skew.
+A spent nonce stays in the state file until its expiry, after which the approval is refused as expired anyway. Since the gate refuses approvals that last longer than `approval_seconds`, sign for a minute less to allow for clock skew, such as 840 of 900 seconds.
 
 ## The updater
 
@@ -130,24 +130,13 @@ The updater logs to syslog under `ops-updater`: `installed the table of <commit>
 - A step with placeholders becomes an anchored regular expression, `^…$`, over its arguments: app kinds match `apps.pattern`, integers `[0-9]+`, choices their alternatives. This needs sudo 1.9.10 or later.
 - `.` and `+` in literals become `[.]` and `[+]`; `,`, `:`, `=` and `\` get a backslash. A literal with any character outside `[A-Za-z0-9/._=:@+-]` is refused, since sudoers couldn't match it exactly.
 
-The sudoers rules are deliberately coarser than the gate: an app pattern instead of the app list, any number instead of the bounds. The example table generates:
+The sudoers rules are deliberately coarser than the gate: an app pattern instead of the app list, any number instead of the bounds. Some of the rules the example table generates:
 
 ```text
 maintainer-ops ALL=(root) NOPASSWD: /usr/bin/dokku apps\:list
-maintainer-ops ALL=(root) NOPASSWD: /usr/bin/df -h --local --exclude-type\=tmpfs --exclude-type\=devtmpfs --exclude-type\=overlay --exclude-type\=squashfs --exclude-type\=efivarfs
-maintainer-ops ALL=(root) NOPASSWD: /usr/bin/du -xh --max-depth\=2 --threshold\=1G /var/lib /var/log
 maintainer-ops ALL=(root) NOPASSWD: /usr/bin/docker system df
-maintainer-ops ALL=(root) NOPASSWD: /usr/bin/docker ps --all
-maintainer-ops ALL=(root) NOPASSWD: /usr/bin/sha256sum /etc/ops-gate/verbs[.]toml
-maintainer-ops ALL=(root) NOPASSWD: /usr/bin/dokku ^ps\:report [a-z0-9-]+$
 maintainer-ops ALL=(root) NOPASSWD: /usr/bin/dokku ^logs [a-z0-9-]+ --num [0-9]+$
-maintainer-ops ALL=(root) NOPASSWD: /usr/bin/journalctl ^--unit\=(docker|containerd|nginx|ssh|cron|systemd-journald|dokku-event-listener|postgresql@16-main) --since\=-[0-9]+min --lines\=500 --no-pager --output\=short-iso$
-maintainer-ops ALL=(root) NOPASSWD: /usr/bin/docker ^builder prune --all --force --filter until\=[0-9]+h$
-maintainer-ops ALL=(root) NOPASSWD: /usr/bin/docker ^image prune --all --force --filter until\=[0-9]+h$
-maintainer-ops ALL=(root) NOPASSWD: /usr/bin/docker ^container prune --force --filter until\=[0-9]+h$
 maintainer-ops ALL=(root) NOPASSWD: /usr/bin/dokku ^ps\:restart [a-z0-9-]+$
-maintainer-ops ALL=(root) NOPASSWD: /usr/bin/docker exec retro-speedlab-lakehouse[.]airflow[.]1 python -m retrospeedlab[.]lake topics src/retrospeedlab/lake/config[.]yaml
-maintainer-ops ALL=(root) NOPASSWD: /usr/bin/dokku ps\:retire
 maintainer-ops ALL=(root) NOPASSWD: /usr/bin/journalctl ^--vacuum-size\=(200M|500M|1G)$
 ```
 

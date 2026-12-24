@@ -51,7 +51,6 @@ nav:
   - Getting started: getting-started.md
   - Concepts: concepts.md
   - Reference: reference.md
-  - In production at RetroSpeedLab: retrospeedlab.md
   - Changelog: https://github.com/datenwissenschaften/ops-gate/blob/main/CHANGELOG.md
   - Security: https://github.com/datenwissenschaften/ops-gate/blob/main/SECURITY.md
   - Contributing: https://github.com/datenwissenschaften/ops-gate/blob/main/CONTRIBUTING.md

@@ -92,7 +92,7 @@ arguments = ["size"]
 steps = [["/usr/bin/journalctl", "--vacuum-size={size}"]]
 ```
 
-A full table with fifteen verbs, based on RetroSpeedLab's: [`examples/retrospeedlab/verbs.toml`](https://github.com/datenwissenschaften/ops-gate/blob/main/examples/retrospeedlab/verbs.toml).
+A full table to start from, based on RetroSpeedLab's: [`examples/retrospeedlab/verbs.toml`](https://github.com/datenwissenschaften/ops-gate/blob/main/examples/retrospeedlab/verbs.toml).
 
 ## Level 4: Install the table, the sudoers rules and the state
 
